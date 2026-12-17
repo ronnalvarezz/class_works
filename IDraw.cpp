@@ -119,6 +119,8 @@ namespace voronova {
   }
 }
 
+
+
 int main()
 {
   using namespace voronova;
@@ -152,4 +154,10 @@ int main()
   assert((lineDots[0][2] == p_t{2, 0}) && "bad third point");
   delete [] lineDots[0];
   delete line;
+}
+
+void draw(frame_t fr, char * cnv, const p_t* pts, size_t size) {
+  for (size_t i = 0; i < rows(fr) * cols(fr); ++i) {
+    cnv[i] = '.';
+  }
 }
